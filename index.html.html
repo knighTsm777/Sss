@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VitaGoods — Продуманные вещи для жизни</title>
+  <meta name="description" content="Современный интернет-магазин с эстетикой и функциональностью.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ======================
+   Переменные
+====================== */
+:root {
+  --primary: #1a1a1a;
+  --secondary: #7d7d7d;
+  --accent: #007aff;
+  --accent-dark: #0059b3;
+  --success: #34c759;
+  --danger: #ff3b30;
+  --warning: #ff9500;
+  --light: #f5f5f7;
+  --gray-100: #f5f5f7;
+  --gray-200: #e5e5ea;
+  --gray-300: #d1d1d6;
+  --gray-400: #aeaeb2;
+  --gray-500: #8e8e93;
+  --gray-600: #636366;
+  --gray-700: #48484a;
+  --gray-800: #3a3a3c;
+  --gray-900: #1a1a1a;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow: 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 24px 48px rgba(0,0,0,0.1);
+
+  --transition-fast: 0.15s ease;
+  --transition: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ======================
+   Сброс и общие стили
+====================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gray-900);
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ======================
+   Утилиты
+====================== */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin: 0.75rem auto 0;
+  border-radius: var(--radius-full);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1rem;
+  border: none;
+  outline: none;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.3);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gray-300);
+  color: var(--gray-900);
+}
+
+.btn-outline:hover {
+  background: var(--gray-100);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.btn-icon-only {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* ======================
+   Шапка
+====================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: 1.625rem;
+  font-weight: 700;
+  display: flex;
+  gap: 4px;
+}
+
+.logo-text {
+  color: var(--gray-900);
+}
+
+.logo-accent {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 28px;
+  height: 22px;
+  justify-content: space-between;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--gray-900);
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle:checked ~ .header .hamburger span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle:checked ~ .header .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle:checked ~ .header .hamburger span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ======================
+   Hero
+====================== */
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  background: linear-gradient(135deg, #f9f9fb 0%, #eef1f5 100%);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="%23f5f5f7"/><path d="M0,20 Q25,10 50,20 T100,20 L100,0 L0,0 Z" fill="%23e5e5ea"/></svg>');
+  background-size: cover;
+  opacity: 0.4;
+}
+
+.hero-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--gray-900), var(--gray-700));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--gray-600);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-cta {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ======================
+   Коллекции
+====================== */
+.collections {
+  padding: 6rem 0 4rem;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.collection-card {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  text-decoration: none;
+  position: relative;
+}
+
+.collection-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.collection-img {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--gray-200);
+  transition: var(--transition);
+}
+
+.collection-card:hover .collection-img {
+  transform: scale(1.05);
+}
+
+.collection-info {
+  padding: 1.5rem;
+  background: white;
+  text-align: center;
+}
+
+.collection-info h3 {
+  font-size: 1.375rem;
+  margin-bottom: 0.25rem;
+  color: var(--gray-900);
+}
+
+.collection-info p {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+}
+
+/* ======================
+   Каталог
+====================== */
+.catalog {
+  padding: 4rem 0;
+}
+
+.catalog-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--gray-100);
+  border: none;
+  font-weight: 500;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--success);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  z-index: 2;
+}
+
+.product-badge.sale {
+  background: var(--warning);
+}
+
+.product-image {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 1.5rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+}
+
+.product-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--gray-900);
+}
+
+.product-desc {
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.product-price {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.product-old-price {
+  font-size: 1rem;
+  color: var(--gray-400);
+  text-decoration: line-through;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ======================
+   Отзывы (CSS-only слайдер)
+====================== */
+.testimonials {
+  padding: 6rem 0;
+  background: var(--gray-100);
+}
+
+.testimonials-slider {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  overflow-x: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  height: 240px;
+}
+
+input[name="slide"] {
+  display: none;
+}
+
+.slide {
+  min-width: 100%;
+  scroll-snap-align: start;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  padding: 0 1rem;
+}
+
+#slide1:checked ~ .slides .slide:nth-child(1),
+#slide2:checked ~ .slides .slide:nth-child(2),
+#slide3:checked ~ .slides .slide:nth-child(3) {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.testimonial {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  height: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial blockquote {
+  flex-grow: 1;
+}
+
+.testimonial blockquote p {
+  font-style: italic;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  color: var(--gray-800);
+  line-height: 1.5;
+}
+
+.testimonial footer {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+.slider-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.nav-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--gray-300);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nav-dot:hover {
+  background: var(--gray-500);
+}
+
+#slide1:checked ~ .slider-nav .nav-dot:nth-of-type(1),
+#slide2:checked ~ .slider-nav .nav-dot:nth-of-type(2),
+#slide3:checked ~ .slider-nav .nav-dot:nth-of-type(3) {
+  background: var(--accent);
+}
+
+/* ======================
+   Подвал
+====================== */
+.footer {
+  background: var(--gray-900);
+  color: white;
+  padding: 5rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-col h4 {
+  font-size: 1.125rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.footer-col h4::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.625rem;
+}
+
+.footer-col a {
+  color: var(--gray-400);
+  transition: var(--transition);
+}
+
+.footer-col a:hover {
+  color: white;
+}
+
+.footer-desc {
+  color: var(--gray-400);
+  margin: 1rem 0;
+  line-height: 1.7;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.social-links a {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--gray-800);
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.contact-col address {
+  font-style: normal;
+  color: var(--gray-400);
+  line-height: 1.7;
+}
+
+.contact-col a {
+  color: var(--gray-300);
+}
+
+.contact-col a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.subscribe-form {
+  display: flex;
+  margin-top: 1rem;
+  gap: 0.5rem;
+}
+
+.subscribe-form input {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-700);
+  background: var(--gray-800);
+  color: white;
+  font-family: var(--font-sans);
+}
+
+.subscribe-form input::placeholder {
+  color: var(--gray-500);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--gray-800);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+}
+
+.footer-links a:hover {
+  color: var(--gray-300);
+}
+
+/* ======================
+   Адаптивность
+====================== */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav,
+  .header-actions {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .catalog-filters {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .section-title::after {
+    width: 40px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .social-links,
+  .subscribe-form {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Hamburger checkbox (для мобильного меню) -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+  
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-text">Vita</span><span class="logo-accent">Goods</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#collections">Коллекции</a>
+        <a href="#about">О нас</a>
+        <a href="#stories">Истории</a>
+        <a href="#support">Поддержка</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon" aria-label="Поиск">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </button>
+        <button class="btn-icon" aria-label="Аккаунт">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button class="btn-icon cart-btn" aria-label="Корзина">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge">2</span>
+        </button>
+      </div>
+
+      <label for="menu-toggle" class="hamburger">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title">Медленная эстетика.<br>Быстрая доставка.</h1>
+      <p class="hero-subtitle">Каждый товар — результат тщательного отбора, дизайна и тестирования.</p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-primary">Открыть каталог</a>
+        <a href="#stories" class="btn btn-outline">Истории клиентов</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Категории -->
+  <section id="collections" class="collections">
+    <div class="container">
+      <h2 class="section-title">Коллекции этого месяца</h2>
+      <div class="collections-grid">
+        <a href="#" class="collection-card">
+          <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="collection-info">
+            <h3>Электроника</h3>
+            <p>32 товара</p>
+          </div>
+        </a>
+        <a href="#" class="collection-card">
+          <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="collection-info">
+            <h3>Дом и уют</h3>
+            <p>28 товаров</p>
+          </div>
+        </a>
+        <a href="#" class="collection-card">
+          <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="collection-info">
+            <h3>Здоровье</h3>
+            <p>19 товаров</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Каталог -->
+  <section id="catalog" class="catalog">
+    <div class="container">
+      <div class="catalog-header">
+        <h2 class="section-title">Новинки и бестселлеры</h2>
+        <div class="catalog-filters">
+          <button class="filter-btn active">Все</button>
+          <button class="filter-btn">Новинки</button>
+          <button class="filter-btn">Хиты</button>
+          <button class="filter-btn">Со скидкой</button>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <!-- Карточка товара 1 -->
+        <article class="product-card">
+          <div class="product-badge">Новинка</div>
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" alt="Беспроводные наушники Pro" loading="lazy">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Электроника</span>
+            <h3 class="product-title">Наушники Pro</h3>
+            <p class="product-desc">Активное шумоподавление, 30 ч работы, премиум-звука.</p>
+            <div class="product-meta">
+              <span class="product-price">8 990 ₽</span>
+              <span class="product-old-price">10 500 ₽</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-sm btn-primary">В корзину</button>
+              <button class="btn-icon" aria-label="В избранное">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка товара 2 -->
+        <article class="product-card">
+          <div class="product-badge sale">-20%</div>
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Минималистичная лампа" loading="lazy">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Дом</span>
+            <h3 class="product-title">Лампа Aura</h3>
+            <p class="product-desc">Регулируемая яркость, 3 режима света, сенсорное управление.</p>
+            <div class="product-meta">
+              <span class="product-price">5 450 ₽</span>
+              <span class="product-old-price">6 800 ₽</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-sm btn-primary">В корзину</button>
+              <button class="btn-icon" aria-label="В избранное">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка товара 3 -->
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80" alt="Умный увлажнитель воздуха" loading="lazy">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Здоровье</span>
+            <h3 class="product-title">Увлажнитель Breeze</h3>
+            <p class="product-desc">Wi-Fi управление, ароматерапия, уровень шума — 22 дБ.</p>
+            <div class="product-meta">
+              <span class="product-price">7 200 ₽</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-sm btn-primary">В корзину</button>
+              <button class="btn-icon" aria-label="В избранное">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Карточка товара 4 -->
+        <article class="product-card">
+          <div class="product-badge">Хит</div>
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1484704019240-df23be4e062e?auto=format&fit=crop&w=400&q=80" alt="Портативный power bank" loading="lazy">
+          </div>
+          <div class="product-info">
+            <span class="product-category">Электроника</span>
+            <h3 class="product-title">PowerBank 20 000 мА·ч</h3>
+            <p class="product-desc">Быстрая зарядка 65 Вт, 3 выхода, OLED-дисплей.</p>
+            <div class="product-meta">
+              <span class="product-price">4 190 ₽</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-sm btn-primary">В корзину</button>
+              <button class="btn-icon" aria-label="В избранное">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="catalog-footer">
+        <a href="#" class="btn btn-outline">Показать ещё</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы (CSS-only слайдер) -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Что говорят наши клиенты</h2>
+      <div class="testimonials-slider">
+        <input type="radio" name="slide" id="slide1" checked>
+        <input type="radio" name="slide" id="slide2">
+        <input type="radio" name="slide" id="slide3">
+
+        <div class="slides">
+          <div class="slide">
+            <div class="testimonial">
+              <div class="testimonial-avatar" style="background-image: url('https://i.pravatar.cc/80?img=12');"></div>
+              <blockquote>
+                <p>Заказал наушники Pro — качество звука превзошло ожидания. Упаковка как подарок, и доставка за 1 день!</p>
+                <footer>
+                  <strong>Анна К.</strong><br>
+                  <span>Москва</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="testimonial">
+              <div class="testimonial-avatar" style="background-image: url('https://i.pravatar.cc/80?img=34');"></div>
+              <blockquote>
+                <p>Увлажнитель Breeze — спасение в сухой квартире. Тихий, стильный, работает идеально. Даже кошка спит рядом.</p>
+                <footer>
+                  <strong>Дмитрий Л.</strong><br>
+                  <span>Санкт-Петербург</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="testimonial">
+              <div class="testimonial-avatar" style="background-image: url('https://i.pravatar.cc/80?img=56');"></div>
+              <blockquote>
+                <p>Лампа Aura изменила атмосферу в гостиной. Вечером включаем тёплый свет — сразу уют и расслабление.</p>
+                <footer>
+                  <strong>Елена М.</strong><br>
+                  <span>Екатеринбург</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-nav">
+          <label for="slide1" class="nav-dot"></label>
+          <label for="slide2" class="nav-dot"></label>
+          <label for="slide3" class="nav-dot"></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" class="logo logo-footer">
+            <span class="logo-text">Vita</span><span class="logo-accent">Goods</span>
+          </a>
+          <p class="footer-desc">Продуманные вещи для повседневной жизни. Эстетика, функциональность, забота.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M21.7 2.3a.7.7 0 0 0-.988 0l-2.254 2.09-1.29 5.004 9.29-5.933a.7.7 0 0 0-.758-1.16zm-8.138 3.215l13.647 8.697a.7.7 0 0 1 .202.877l-1.624 5.737a.7.7 0 0 1-.852.474l-3.547-.859-2.326 1.907a.7.7 0 0 1-.921-.004l-1.744-1.59-4.09 2.17a.7.7 0 0 1-1.01-.628L2.32 3.712a.7.7 0 0 1 .628-1.01z"></path>
+              </svg>
+            </a>
+            <a href="#" aria-label="VK">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.976 2H4.024A2.005 2.005 0 0 0 2 4.022v15.956A2.005 2.005 0 0 0 4.024 22h15.952A2.005 2.005 0 0 0 22 19.978V4.022A2.005 2.005 0 0 0 19.976 2zm-5.302 15.5h-1.337v-5.446c0-.58-.234-1.026-.697-1.026-.568 0-1.012.909-1.012 2.31v3.162h-1.304V9.045h1.29v1.24c.295-.45.796-.93 1.852-.93 1.75 0 2.6.99 2.6 3.253v4.897z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Каталог</h4>
+          <ul>
+            <li><a href="#">Электроника</a></li>
+            <li><a href="#">Дом и уют</a></li>
+            <li><a href="#">Здоровье</a></li>
+            <li><a href="#">Подарки</a></li>
+            <li><a href="#">Новинки</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#stories">Истории</a></li>
+            <li><a href="#blog">Блог</a></li>
+            <li><a href="#careers">Вакансии</a></li>
+            <li><a href="#press">Пресса</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col contact-col">
+          <h4>Контакты</h4>
+          <address>
+            <p>📧 <a href="mailto:hello@vitagoods.ru">hello@vitagoods.ru</a></p>
+            <p>📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+            <p>📍 г. Москва, ул. Тверская, 15</p>
+          </address>
+          <form class="subscribe-form">
+            <label for="email-sub" class="sr-only">Подпишитесь на рассылку</label>
+            <input type="email" id="email-sub" placeholder="Ваш email" required>
+            <button type="submit" class="btn-icon-only" aria-label="Подписаться">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 VitaGoods. Все права защищены.</p>
+        <div class="footer-links">
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Пользовательское соглашение</a>
+          <a href="#">Карта сайта</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрытое: для hamburger-анимации -->
+  <div class="menu-overlay" aria-hidden="true"></div>
+</body>
+</html>
